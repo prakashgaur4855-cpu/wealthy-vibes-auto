@@ -1,0 +1,37 @@
+name: daily-video
+on:
+  schedule:
+    - cron: '17 3 * * *'   # about 08:47 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily.yml']
+permissions:
+  contents: write
+concurrency: daily-video
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-freefont-ttf libfribidi0 libcairo2
+          python3 -m venv .venv
+          .venv/bin/pip install -q pillow cairocffi
+      - name: Make and release video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(cat state.txt)
+          TOTAL=$(python3 -c "import json;print(len(json.load(open('scripts.json'))))")
+          if [ "$N" -ge "$TOTAL" ]; then echo "::error::All scripts are used. Add new ones to scripts.json."; exit 1; fi
+          .venv/bin/python make_video.py full "$N"
+          gh release create "video-$((N+1))" video.mp4 --title "$(cat title.txt)" --notes-file description.txt
+          echo $((N+1)) > state.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Made video $((N+1))" state.txt
+          git push -q
