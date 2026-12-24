@@ -12,3 +12,4 @@
 - Later in chat: person asked for a public upload. Short 001 tried twice via Zapier, both 429, not uploaded. File sent for manual upload; 19:30 IST retry still scheduled.
 - Person applied a new standing instruction (growth/approved.md). Daily scheduled task updated.
 - Made manga-style Shorts: growth/videos/2026-12-24-A.mp4 (32.4s), -B.mp4 (32.0s) with growth/render.py. Silent captions + original music, no voiceover. Upload slots: A 21:30 IST, B 23:30 IST (001 retry 19:30 IST).
+- 21:30 IST: upload of A failed ("throttled without retry"). Not live; tomorrow's daily run should upload it first. Short 001 is also not on the channel. Hindi video w6GljsVVD7M now shows public (not changed by this run).
