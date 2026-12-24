@@ -297,13 +297,13 @@ def layout(words, f, maxw=900):
     return lines + [cur]
 
 
-def caption(img, text, keys, t, span):
+def caption(img, text, keys, t, span, hook=False):
     d = ImageDraw.Draw(img)
     words = text.split()
     f = font(88)
     lines = layout(words, f)
     y = 1390 - len(lines) * 55
-    shown = 1 + int(t / max(.18, min(.36, span * .6 / len(words))))
+    shown = len(words) if hook else 1 + int(t / max(.18, min(.36, span * .6 / len(words))))
     d.rounded_rectangle((50, y - 75, 1030, y + len(lines) * 112 - 30), 36, fill=INK, outline=GOLD, width=7)
     i = 0
     for ln in lines:
@@ -332,7 +332,7 @@ def frame_at(scenes, imgs, dur, t):
     x = min(max(0, (W - cw) / 2 + shake), W - cw)
     y = min(max(0, (H - ch) * .45), H - ch)
     out = imgs[i].resize((W, H), Image.BILINEAR, box=(x, y, x + cw, y + ch))
-    caption(out, text, keys, t - s, end - s)
+    caption(out, text, keys, t - s, end - s, hook=i == 0)
     return out
 
 
