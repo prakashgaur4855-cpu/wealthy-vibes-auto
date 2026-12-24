@@ -2,3 +2,10 @@
 - Short 001 made (videos/wealthy-vibes-001.mp4, 31.6s): full-screen silhouette scenes, big word-timed captions, new music. The person asked in chat to upload this one video.
 - First upload tries failed (429). Retry is scheduled for 19:30 IST from the chat session; daily runs must not upload it.
 - Daily auto-upload is not approved yet (no approved.md).
+
+## 2026-12-24 (daily run)
+- Numbers (Zapier/YouTube): 1 subscriber, 1628 channel views, 23 videos. Top: 26s affirmation (604V5LyiLyE) 1239 views, 36% avg viewed. Most others 2-54 views. Analytics window 24 Nov-24 Dec.
+- Made: growth/scripts/2026-12-24.md (A: word swap; B: envy into evidence). Draft channel description (channel has none).
+- Improvement over Short 001: question hook tied to a real feeling instead of "Stop scrolling", and a looping last line. Manga art, not silhouettes. Aim: better retention (not guaranteed).
+- Seen: a Hindi video (w6GljsVVD7M) is private on the channel; the repo's daily workflow still makes Hindi releases. Nothing changed.
+- No upload: growth/approved.md does not exist.
