@@ -13,3 +13,4 @@
 - Person applied a new standing instruction (growth/approved.md). Daily scheduled task updated.
 - Made manga-style Shorts: growth/videos/2026-12-24-A.mp4 (32.4s), -B.mp4 (32.0s) with growth/render.py. Silent captions + original music, no voiceover. Upload slots: A 21:30 IST, B 23:30 IST (001 retry 19:30 IST).
 - 21:30 IST: upload of A failed ("throttled without retry"). Not live; tomorrow's daily run should upload it first. Short 001 is also not on the channel. Hindi video w6GljsVVD7M now shows public (not changed by this run).
+- ~22:30 IST: all live on request. A https://youtu.be/Ye0BKnLl810 , B https://youtu.be/zgOQNyn1h6w , 001 https://youtu.be/rvHVIciOBDE . Later one-time upload tasks for these must skip them.
