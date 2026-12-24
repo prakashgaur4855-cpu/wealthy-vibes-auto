@@ -9,3 +9,4 @@
 - Improvement over Short 001: question hook tied to a real feeling instead of "Stop scrolling", and a looping last line. Manga art, not silhouettes. Aim: better retention (not guaranteed).
 - Seen: a Hindi video (w6GljsVVD7M) is private on the channel; the repo's daily workflow still makes Hindi releases. Nothing changed.
 - No upload: growth/approved.md does not exist.
+- Later in chat: person asked for a public upload. Short 001 tried twice via Zapier, both 429, not uploaded. File sent for manual upload; 19:30 IST retry still scheduled.
