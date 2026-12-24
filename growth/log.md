@@ -10,3 +10,5 @@
 - Seen: a Hindi video (w6GljsVVD7M) is private on the channel; the repo's daily workflow still makes Hindi releases. Nothing changed.
 - No upload: growth/approved.md does not exist.
 - Later in chat: person asked for a public upload. Short 001 tried twice via Zapier, both 429, not uploaded. File sent for manual upload; 19:30 IST retry still scheduled.
+- Person applied a new standing instruction (growth/approved.md). Daily scheduled task updated.
+- Made manga-style Shorts: growth/videos/2026-12-24-A.mp4 (32.4s), -B.mp4 (32.0s) with growth/render.py. Silent captions + original music, no voiceover. Upload slots: A 21:30 IST, B 23:30 IST (001 retry 19:30 IST).
