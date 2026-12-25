@@ -21,3 +21,6 @@
 - Made 10 Shorts growth/videos/2026-12-25-01..10.mp4 (32-33s), frames checked at phone size.
 - Upload slots (IST): 01 14:15, 02 15:00, 03 15:45, 04 16:30, 05 17:15, 06 18:00, 07 18:45, 08 19:30, 09 20:15, 10 21:00.
 - 13:40 IST backlog retry: all three already live, nothing uploaded. So no post-reset test was made here.
+- Upload results (25 Dec, IST): live = 01 VUT86GKgu-Y (14:15), 02 Yn6FlbX2LXI (15:00); 15:45-21:00 every attempt throttled by Zapier; at 22:45 live = 03 dsHm7F1TbwQ, 04 InmT9rrusbY, 05 11eKjzg5hYQ, 06 BuqoCTeMJxo, 07 VtaLusbgbSE; 08 throttled, stopped. 7 of 10 live.
+- Not uploaded: 2026-12-25-08, -09, -10 (files at commit 5f8eed0). Upload these FIRST on 26 Dec.
+- Views ~22:45 IST: 01 114 (2 likes), 02 38; 001 529, envy 134. 03-07 just uploaded.

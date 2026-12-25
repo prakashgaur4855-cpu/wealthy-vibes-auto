@@ -22,3 +22,6 @@ For 25 Dec:
 - Compare on 26 Dec: affirmation vs story views and avg % viewed.
 - Renderer: python3 growth/render.py DATE [sheet|all]; day specs in growth/scripts/day-DATE.py.
 - No voiceover: no free clear voice available without reaching other sites.
+
+## Upload throttle (25 Dec)
+- Zapier "throttled without retry": 2 uploads ok at 14:15 and 15:00 IST, then all refused until 21:00; 5 ok in a row at 22:45 IST, 6th refused. 24 Dec: refused 21:30, ok 22:30. Cause unknown; looks like a rolling limit. Try a batch around 22:45 IST and stop at the first refusal.
