@@ -20,3 +20,4 @@
 - Nothing from 24 Dec was left to upload.
 - Made 10 Shorts growth/videos/2026-12-25-01..10.mp4 (32-33s), frames checked at phone size.
 - Upload slots (IST): 01 14:15, 02 15:00, 03 15:45, 04 16:30, 05 17:15, 06 18:00, 07 18:45, 08 19:30, 09 20:15, 10 21:00.
+- 13:40 IST backlog retry: all three already live, nothing uploaded. So no post-reset test was made here.
