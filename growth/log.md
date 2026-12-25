@@ -14,3 +14,9 @@
 - Made manga-style Shorts: growth/videos/2026-12-24-A.mp4 (32.4s), -B.mp4 (32.0s) with growth/render.py. Silent captions + original music, no voiceover. Upload slots: A 21:30 IST, B 23:30 IST (001 retry 19:30 IST).
 - 21:30 IST: upload of A failed ("throttled without retry"). Not live; tomorrow's daily run should upload it first. Short 001 is also not on the channel. Hindi video w6GljsVVD7M now shows public (not changed by this run).
 - ~22:30 IST: all live on request. A https://youtu.be/Ye0BKnLl810 , B https://youtu.be/zgOQNyn1h6w , 001 https://youtu.be/rvHVIciOBDE . Later one-time upload tasks for these must skip them.
+
+## 2026-12-25 (daily run, 10:35 IST)
+- Numbers: 4 subscribers, 2272 channel views, 27 videos. Yesterday: rvHVIciOBDE 509 views, zgOQNyn1h6w 134, Ye0BKnLl810 3 (read 25 Dec ~10:40 IST).
+- Nothing from 24 Dec was left to upload.
+- Made 10 Shorts growth/videos/2026-12-25-01..10.mp4 (32-33s), frames checked at phone size.
+- Upload slots (IST): 01 14:15, 02 15:00, 03 15:45, 04 16:30, 05 17:15, 06 18:00, 07 18:45, 08 19:30, 09 20:15, 10 21:00.

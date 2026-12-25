@@ -1,0 +1,111 @@
+# Ten Shorts for 2026-12-25. Each scene: (start, caption, keywords, art, zoom0, zoom1, wash)
+def V(title, desc, key, bar, dur, *rows):
+    scenes = []
+    for start, text, keys, art, wash_ in rows:
+        n = len(scenes)
+        z0, z1 = [(1.14, 1.04), (1.02, 1.13), (1.03, 1.12), (1.13, 1.02)][n % 4]
+        scenes.append((start, text, set(keys.split()), art, z0, z1, wash_))
+    return {"title": title, "desc": desc, "key": key, "bar": bar, "dur": dur, "scenes": scenes}
+
+
+U = lambda f, dy=200: (lambda: up(f(), dy))
+calm = U(lambda: face("calm"), 170)
+worry = U(lambda: face("worried"), 170)
+dark = U(lambda: face("worried", (120, 160, 210), True), 170)
+# lift art so the caption box does not hide it
+wallet, jar, window, night = U(wallet, 200), U(jar, 260), U(window, 270), U(night, 320)
+laptop, bags, hands, plant = U(laptop, 230), U(bags, 270), U(hands, 130), U(plant, 250)
+notebook, summit, stairs = U(notebook, 130), U(summit, 90), U(stairs, 260)
+
+VIDEOS = {
+ "01": V("Say This Before You Check Your Balance 💰", "Look at your money calmly, then pick one thing to improve today.", 0, 3.2, 32.5,
+  (0, "Say this before you open your bank app.", "Say bank", phone, "rose"),
+  (3.6, "I can look at my money without fear.", "without fear.", calm, "gold"),
+  (8.2, "A number is information, not a verdict.", "information, verdict.", U(magnifier, 100), "sky"),
+  (13.0, "I am learning to guide every dollar.", "guide dollar.", jar, "mint"),
+  (17.6, "Today I will improve one small thing.", "one small", stairs, "sun"),
+  (22.2, "I am calm. I am capable. I am ready.", "calm. capable. ready.", summit, "gold"),
+  (26.4, "Follow, and share this with someone who avoids looking.", "Follow, share", hands, "rose"),
+  (29.8, "And tomorrow, before you look...", "before look...", lambda: phone("$ ? ? ?"), "rose")),
+ "02": V("Payday Was 6 Days Ago. Where Did It Go?", "Give your money a job before it disappears.", 1, 2.9, 32.0,
+  (0, "Payday was 6 days ago. So where did it go?", "6 where go?", wallet, "sun"),
+  (4.0, "A coffee here. A late-night order there.", "coffee order", bags, "rose"),
+  (8.6, "Money with no job leaves quietly.", "no job quietly.", U(lambda: door(True), 340), "gold"),
+  (13.2, "Tonight, give every dollar a job.", "every job.", notebook, "sky"),
+  (17.8, "Bills first. Savings next, even five dollars.", "Bills Savings five", jar, "mint"),
+  (22.6, "Say it: I decide where my money goes.", "I decide", summit, "gold"),
+  (26.2, "Follow and share it before the next payday.", "Follow share", hands, "rose"),
+  (29.4, "Because last time...", "last time...", lambda: phone("$3.18"), "night")),
+ "03": V("You Apologized For Asking To Be Paid?", "Asking for money you earned is not begging.", 2, 3.0, 32.5,
+  (0, "You said sorry... just for asking to be paid.", "sorry paid.", message, "sky"),
+  (4.2, "Your heart races. You reread it five times.", "races. five", worry, "rose"),
+  (8.8, "But you already did the work.", "did work.", laptop, "gold"),
+  (13.4, "Try this: Hi! A reminder, payment is due Friday.", "reminder, Friday.", message, "mint"),
+  (18.8, "Polite. Clear. No apology.", "Clear. No", calm, "gold"),
+  (22.8, "Say: My time has value.", "time value.", summit, "sun"),
+  (26.4, "Follow and send this to a friend who freelances.", "Follow friend", hands, "rose"),
+  (29.8, "Because last time...", "last time...", message, "night")),
+ "04": V("Awake At 3 A.M. Thinking About Bills?", "For the nights when money thoughts get loud.", 3, 3.6, 33.0,
+  (0, "Awake at 3 a.m. thinking about bills?", "3 bills?", night, "sky"),
+  (3.8, "Say this: This thought is loud, not final.", "loud, final.", dark, "sky"),
+  (9.0, "Night makes every problem look bigger.", "bigger.", night, "night"),
+  (13.6, "I don't have to solve it all tonight.", "all tonight.", calm, "rose"),
+  (18.2, "Tomorrow I take one step. One call. One list.", "one call. list.", notebook, "gold"),
+  (23.4, "I have handled hard days before.", "handled before.", window, "sun"),
+  (27.0, "Follow, and share it with a night owl.", "Follow, share", hands, "rose"),
+  (30.2, "So if you're still...", "still...", night, "sky")),
+ "05": V("Say This When Money Feels Tight", "Tight money, open mind. One option at a time.", 4, 3.2, 32.0,
+  (0, "Money feels tight? Say this with me.", "tight? Say", wallet, "gold"),
+  (3.8, "My money is tight. My mind doesn't have to be.", "mind", worry, "rose"),
+  (8.8, "There is one option I have not tried yet.", "one option", U(lambda: door(True), 340), "gold"),
+  (13.4, "I can ask. I can sell. I can learn.", "ask. sell. learn.", laptop, "mint"),
+  (18.2, "Asking for help is not failing.", "help not", (lambda: message("I can't ask...", "Can you help me plan?")), "sky"),
+  (22.6, "Small steps still count.", "Small count.", stairs, "sun"),
+  (25.8, "Follow and share this with someone who needs it.", "Follow share", hands, "rose"),
+  (29.2, "So the next time...", "next time...", wallet, "gold")),
+ "06": V("Pause Before You Buy It To Feel Better", "A ten second pause between the feeling and the purchase.", 5, 3.0, 32.0,
+  (0, "Bad day? Your thumb is on Buy Now.", "Buy Now.", lambda: phone("BUY NOW", "1 ITEM IN CART"), "rose"),
+  (3.8, "Stop. Take one slow breath.", "Stop. breath.", calm, "mint"),
+  (8.0, "Ask: Do I want this, or a better day?", "this, better", bags, "sun"),
+  (13.4, "Walk. Drink water. Text a friend.", "Walk. water. friend.", window, "gold"),
+  (18.0, "Still want it tomorrow? Then decide.", "tomorrow? decide.", night, "sky"),
+  (22.4, "Say: I can feel this without paying for it.", "feel without", summit, "gold"),
+  (26.0, "Follow for more calm money habits, and share.", "Follow share.", hands, "rose"),
+  (29.4, "Because on a bad day...", "bad day...", dark, "night")),
+ "07": V("3 Money Affirmations Before Work ☀️", "Three lines to carry into your work day.", 6, 2.8, 32.0,
+  (0, "Say these 3 lines before work.", "3 before", window, "sun"),
+  (3.4, "One. I bring real value.", "real value.", laptop, "sky"),
+  (8.2, "Not because I'm perfect. Because I show up.", "show up.", calm, "rose"),
+  (13.0, "Two. I can learn a skill that pays more.", "skill more.", plant, "mint"),
+  (18.0, "Three. Today I speak up for my work.", "speak work.", summit, "gold"),
+  (23.0, "Now pick one of them and act on it.", "one act", stairs, "sun"),
+  (26.4, "Follow, and share it with your work friend.", "Follow, share", hands, "rose"),
+  (29.6, "Tomorrow morning...", "Tomorrow", window, "sun")),
+ "08": V("Stop Saying \"I'm Bad With Money\"", "Money is a skill you can practice.", 7, 3.2, 32.5,
+  (0, "Stop saying: I'm just bad with money.", "Stop bad", worry, "rose"),
+  (4.0, "You were never taught. That is different.", "never different.", U(lambda: door(False), 300), "sky"),
+  (8.8, "Say: I am still learning money.", "still learning", calm, "gold"),
+  (13.4, "A skill grows when you practice it.", "skill practice", plant, "mint"),
+  (18.0, "Every Friday, check what came in and went out.", "Friday, in out.", notebook, "sun"),
+  (23.2, "Ten minutes. No shame. Just look.", "No shame.", laptop, "sky"),
+  (26.6, "Follow, and share it with someone learning too.", "Follow, share", hands, "rose"),
+  (30.0, "So never again...", "never again...", worry, "night")),
+ "09": V("Write This Down Tonight ✍️ Law of Attraction", "What you write down, you start to notice. Then you act.", 8, 3.4, 32.0,
+  (0, "Write 3 lines tonight. Watch your focus change.", "3 focus", notebook, "gold"),
+  (4.2, "Line one: What do I want my money to do?", "want do?", hands, "rose"),
+  (9.2, "Line two: Why does it matter to me?", "Why matter", window, "sun"),
+  (14.0, "Line three: What is my first small step?", "first step?", stairs, "mint"),
+  (18.8, "What you focus on, you start to notice.", "focus notice.", U(magnifier, 100), "sky"),
+  (23.2, "Then you act on it. That part is yours.", "act yours.", summit, "gold"),
+  (26.6, "Follow, and share it with your goal buddy.", "Follow, share", jar, "mint"),
+  (29.6, "Before you sleep...", "sleep...", night, "sky")),
+ "10": V("Say This Before You Sleep 🌙 Money Gratitude", "End the day by noticing what your money already did.", 9, 3.8, 33.0,
+  (0, "Before you sleep, say this about money.", "sleep, money.", night, "rose"),
+  (4.0, "Thank you for the meal I had today.", "meal", hands, "gold"),
+  (8.6, "Thank you for the roof over my head.", "roof", window, "sun"),
+  (13.2, "Thank you for what I could give.", "give.", jar, "mint"),
+  (17.6, "I welcome new chances to earn and learn.", "earn learn.", U(lambda: door(True), 340), "gold"),
+  (22.6, "I rest now. Tomorrow I try again.", "rest again.", calm, "sky"),
+  (26.8, "Follow, and share it with someone you love.", "Follow, share", summit, "rose"),
+  (30.2, "And tomorrow night...", "tomorrow night...", night, "rose")),
+}

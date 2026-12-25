@@ -14,3 +14,11 @@ For 25 Dec:
 1. "You check your balance... then close the app fast."
 2. "Payday was 6 days ago. So where did it go?"
 3. "You said sorry... just for asking to be paid."
+
+## 2026-12-25 numbers and lessons (YouTube, ~18h after upload)
+- 001 affirmation ("say it and claim it", colourful) 509 views, 11 likes. B envy story 134, 1 like. A question hook word-swap 3. Small sample.
+- Keep: "say this" affirmation framing, warm colour, money visible in frame 1. Drop: abstract "Do you say this..." opener, all-paper monochrome.
+- Applied 25 Dec: colour washes on the manga art, 6 of 10 titles/hooks as "say/write this" lines, concrete objects (phone balance, wallet, clock), art lifted above captions.
+- Compare on 26 Dec: affirmation vs story views and avg % viewed.
+- Renderer: python3 growth/render.py DATE [sheet|all]; day specs in growth/scripts/day-DATE.py.
+- No voiceover: no free clear voice available without reaching other sites.

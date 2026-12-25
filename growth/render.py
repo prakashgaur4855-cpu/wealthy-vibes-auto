@@ -1,4 +1,4 @@
-"""Manga-style Short renderer. Usage: python3 growth/render.py A|B|sheet-A|sheet-B"""
+"""Manga-style Short renderer. Usage: python3 growth/render.py YYYY-MM-DD [all|sheet|ID...]"""
 import math, random, subprocess, sys, wave, os, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -253,38 +253,222 @@ def stairs():
     return img
 
 
+SKIN = (248, 232, 214)
+WASH = {"sun": ((255, 196, 120), (255, 120, 120)), "night": ((110, 120, 210), (60, 50, 120)),
+        "mint": ((190, 240, 190), (90, 190, 170)), "gold": ((255, 232, 150), (245, 170, 60)),
+        "rose": ((255, 200, 210), (170, 120, 220)), "sky": ((190, 225, 255), (120, 160, 240))}
+
+
+def wash(img, name):
+    """multiply a two-colour vertical wash over ink art"""
+    a, b = (np.array(c, np.float32) for c in WASH[name])
+    g = a + (b - a) * np.linspace(0, 1, H, dtype=np.float32)[:, None]
+    arr = np.asarray(img, np.float32) * g[:, None, :] / 255
+    return Image.fromarray(arr.astype(np.uint8))
+
+
+def coin(d, x, y, r):
+    d.ellipse((x - r, y - r, x + r, y + r), fill=GOLD, outline=INK, width=max(4, r // 8))
+    d.text((x, y), "$", font=font(int(r * 1.2)), fill=INK, anchor="mm")
+
+
+def person_sit(d, x, y, col=INK):
+    d.ellipse((x - 85, y - 420, x + 85, y - 250), fill=col)
+    fill(d, [(x - 110, y - 240), (x, y - 260), (x + 110, y - 240), (x + 140, y), (x - 140, y)], col)
+
+
+def phone(text="$12.40", sub="BALANCE"):
+    img, d = paper((40, 36, 54))
+    speed_lines(d, 540, 760, 560, (110, 100, 150), 80)
+    d.rounded_rectangle((270, 280, 810, 1330), 70, fill=(250, 250, 250), outline=INK, width=26)
+    d.rounded_rectangle((460, 315, 620, 350), 16, fill=INK)
+    d.text((540, 560), sub, font=font(52), fill=(120, 116, 130), anchor="mm")
+    d.text((540, 690), text, font=font(120 if len(text) < 7 else 92), fill=RED, anchor="mm")
+    for y in (860, 960, 1060):
+        d.rounded_rectangle((330, y, 750, y + 62), 20, fill=(225, 222, 232), outline=INK, width=5)
+    for x in (230, 850):
+        fill(d, [(x - 70, 1500), (x - 60, 1150), (x, 980), (x + 55, 1150), (x + 70, 1500)], SKIN)
+        brush(d, [(x - 70, 1500), (x - 60, 1150), (x, 980), (x + 55, 1150), (x + 70, 1500)], 14)
+    return img
+
+
+def wallet():
+    img, d = paper()
+    speed_lines(d, 540, 800, 500)
+    d.rounded_rectangle((180, 620, 900, 1150), 50, fill=(140, 88, 52), outline=INK, width=22)
+    d.polygon([(180, 660), (540, 400), (900, 660)], fill=(100, 62, 38), outline=INK)
+    brush(d, [(180, 660), (540, 400), (900, 660)], 20, INK, False)
+    d.rounded_rectangle((640, 800, 920, 960), 30, fill=(100, 62, 38), outline=INK, width=16)
+    d.ellipse((700, 845, 770, 915), fill=GOLD, outline=INK, width=8)
+    for x, y, r in ((270, 330, 60), (760, 260, 48), (900, 440, 38), (170, 480, 34)):
+        coin(d, x, y, r)
+        brush(d, [(x, y - r - 90), (x, y - r - 20)], 12)
+    hatch(d, (220, 990, 600, 1110), 40, 80, -1.0, 4)
+    return img
+
+
+def night():
+    img, d = paper((36, 34, 62))
+    for _ in range(90):
+        x, y = rng.uniform(40, 1040), rng.uniform(60, 700)
+        d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=PAPER)
+    d.ellipse((760, 190, 920, 350), fill=PAPER)
+    d.ellipse((720, 160, 880, 320), fill=(36, 34, 62))
+    d.ellipse((330, 420, 750, 840), fill=PAPER, outline=INK, width=28)
+    for k in range(12):
+        a = k / 12 * 2 * math.pi
+        brush(d, [(540 + math.cos(a) * 150, 630 + math.sin(a) * 150), (540 + math.cos(a) * 180, 630 + math.sin(a) * 180)], 14)
+    brush(d, [(540, 630), (655, 630)], 30)
+    brush(d, [(540, 630), (540, 500)], 20)
+    d.rectangle((120, 1180, 960, 1420), fill=(92, 80, 120), outline=INK, width=18)
+    d.ellipse((160, 1040, 460, 1200), fill=PAPER, outline=INK, width=14)
+    d.ellipse((230, 970, 400, 1130), fill=INK)
+    fill(d, [(370, 1160), (560, 1060), (820, 1110), (960, 1190), (960, 1300), (370, 1260)], (120, 108, 150))
+    brush(d, [(370, 1160), (560, 1060), (820, 1110), (960, 1190)], 16)
+    return img
+
+
+def jar(level=4):
+    img, d = paper()
+    speed_lines(d, 540, 820, 540, GOLD, 100)
+    d.rounded_rectangle((270, 460, 810, 1330), 90, fill=(232, 244, 248), outline=INK, width=24)
+    d.rectangle((320, 370, 760, 470), fill=(130, 124, 140), outline=INK, width=20)
+    for i in range(level):
+        for j in range(4):
+            coin(d, 360 + j * 120 + (30 if i % 2 else 0), 1240 - i * 105, 62)
+    coin(d, 540, 250, 66)
+    brush(d, [(440, 130), (460, 220)], 12)
+    brush(d, [(640, 130), (620, 220)], 12)
+    brush(d, [(330, 560), (320, 800)], 22, (255, 255, 255))
+    return img
+
+
+def notebook(lines=("MY GOAL", "WHY IT MATTERS", "FIRST STEP")):
+    img, d = paper((150, 118, 92))
+    hatch(d, (0, 0, 1080, 1920), 240, 220, 0.05, 4, (110, 82, 62))
+    d.rectangle((170, 280, 910, 1300), fill=(255, 253, 244), outline=INK, width=20)
+    for y in range(360, 1290, 100):
+        d.line((200, y + 40, 880, y + 40), fill=(150, 180, 220), width=4)
+    for i, t in enumerate(lines):
+        y = 450 + i * 300
+        d.text((230, y), t, font=font(54), fill=INK, anchor="lm")
+        brush(d, [(235, y + 110), (420, y + 90), (600, y + 118), (760, y + 100)], 9, (60, 60, 120))
+    for y in range(340, 1260, 90):
+        d.ellipse((140, y, 200, y + 30), outline=INK, width=9)
+    brush(d, [(700, 1180), (960, 850)], 52, RED, False)
+    brush(d, [(690, 1195), (710, 1170)], 24, INK)
+    return img
+
+
+def window():
+    img, d = paper((226, 214, 196))
+    d.rectangle((150, 240, 930, 1150), fill=(255, 226, 150), outline=INK, width=30)
+    speed_lines(d, 540, 900, 260, (255, 250, 225), 70)
+    d.rectangle((0, 0, 1080, 235), fill=(226, 214, 196))
+    d.rectangle((0, 1160, 1080, 1920), fill=(226, 214, 196))
+    d.rectangle((0, 0, 140, 1920), fill=(226, 214, 196))
+    d.rectangle((940, 0, 1080, 1920), fill=(226, 214, 196))
+    d.ellipse((390, 750, 690, 1050), fill=GOLD, outline=INK, width=14)
+    fill(d, [(165, 940), (340, 820), (520, 990), (730, 860), (915, 970), (915, 1135), (165, 1135)], (90, 96, 130))
+    brush(d, [(540, 250), (540, 1140)], 26, INK, False)
+    brush(d, [(160, 620), (920, 620)], 26, INK, False)
+    d.rectangle((150, 240, 930, 1150), outline=INK, width=30)
+    person_sit(d, 330, 1500)
+    d.rectangle((640, 1310, 760, 1460), fill=PAPER, outline=INK, width=14)
+    d.arc((730, 1340, 810, 1420), -90, 90, fill=INK, width=16)
+    for x in (670, 725):
+        brush(d, [(x, 1290), (x - 25, 1245), (x + 15, 1200)], 9)
+    return img
+
+
+def hands():
+    img, d = paper()
+    speed_lines(d, 540, 700, 330, GOLD, 150)
+    for r in range(300, 90, -40):
+        d.ellipse((540 - r, 700 - r, 540 + r, 700 + r), fill=(255, 250 - (300 - r) // 6, 220 - (300 - r) // 2))
+    coin(d, 540, 700, 150)
+    for m in (-1, 1):
+        P = lambda x, y: (540 + m * x, y)
+        pts = [P(420, 1600), P(330, 1200), P(330, 940), P(260, 920), P(230, 1060), P(20, 1000), P(20, 1110), P(150, 1230), P(150, 1600)]
+        fill(d, pts, SKIN)
+        brush(d, pts, 16)
+    hatch(d, (380, 1100, 700, 1180), 24, 60, -1.0, 4)
+    return img
+
+
+def laptop():
+    img, d = paper()
+    tone(img, lambda x, y: .4 if y < 500 else 0, 18)
+    d.rounded_rectangle((250, 420, 830, 870), 30, fill=(40, 44, 66), outline=INK, width=22)
+    for i, h in enumerate((90, 150, 210, 300)):
+        d.rectangle((340 + i * 110, 800 - h, 420 + i * 110, 800), fill=GOLD, outline=INK, width=8)
+    d.polygon([(190, 960), (890, 960), (830, 885), (250, 885)], fill=(150, 148, 165), outline=INK)
+    d.rectangle((60, 960, 1020, 1030), fill=(140, 96, 64), outline=INK, width=14)
+    person_sit(d, 540, 1520, (48, 44, 62))
+    brush(d, [(430, 1280), (330, 1150), (400, 990)], 48)
+    brush(d, [(650, 1280), (750, 1150), (680, 990)], 48)
+    return img
+
+
+def message(a="Sorry to bother you...", b="Payment is due Friday."):
+    img, d = paper()
+    speed_lines(d, 540, 800, 560, INK, 90)
+    d.rounded_rectangle((100, 380, 900, 620), 80, fill=(214, 212, 224), outline=INK, width=16)
+    d.polygon([(150, 590), (90, 700), (260, 612)], fill=(214, 212, 224), outline=INK)
+    d.text((500, 500), a, font=font(54), fill=(90, 86, 100), anchor="mm")
+    brush(d, [(170, 500), (830, 500)], 18, RED)
+    d.rounded_rectangle((180, 850, 980, 1110), 80, fill=GOLD, outline=INK, width=16)
+    d.polygon([(930, 1080), (990, 1200), (820, 1102)], fill=GOLD, outline=INK)
+    d.text((580, 980), b, font=font(56), fill=INK, anchor="mm")
+    return img
+
+
+def bags():
+    img, d = paper()
+    speed_lines(d, 540, 800, 520)
+    for x, y, w, c in ((160, 640, 380, (232, 120, 130)), (520, 760, 400, (130, 180, 220))):
+        d.polygon([(x + 40, y), (x + w - 40, y), (x + w, y + 560), (x, y + 560)], fill=c, outline=INK)
+        brush(d, [(x + 40, y), (x + w - 40, y), (x + w, y + 560), (x, y + 560), (x + 40, y)], 18, INK, False)
+        d.arc((x + w * .3, y - 130, x + w * .7, y + 90), 180, 360, fill=INK, width=20)
+    d.ellipse((730, 300, 950, 520), fill=(255, 255, 255), outline=INK, width=16)
+    d.text((840, 410), "?", font=font(150), fill=RED, anchor="mm")
+    return img
+
+
+def plant():
+    img, d = paper()
+    speed_lines(d, 540, 640, 440, GOLD, 100)
+    d.polygon([(330, 1050), (750, 1050), (690, 1420), (390, 1420)], fill=(190, 100, 70), outline=INK)
+    brush(d, [(330, 1050), (750, 1050), (690, 1420), (390, 1420), (330, 1050)], 20, INK, False)
+    brush(d, [(540, 1050), (520, 850), (545, 640), (540, 500)], 34, (60, 120, 60), False)
+    for x, y, m in ((530, 820, -1), (545, 700, 1), (540, 540, -1), (540, 520, 1)):
+        pts = [(x, y), (x + m * 110, y - 110), (x + m * 260, y - 90), (x + m * 140, y + 10), (x, y)]
+        fill(d, pts, (110, 180, 90))
+        brush(d, pts, 13)
+    coin(d, 800, 1350, 62)
+    coin(d, 270, 1380, 52)
+    return img
+
+
+def summit():
+    img, d = paper((255, 232, 190))
+    speed_lines(d, 540, 560, 330, GOLD, 120)
+    d.ellipse((360, 380, 720, 740), fill=GOLD, outline=INK, width=16)
+    fill(d, [(0, 1500), (250, 1180), (540, 1060), (800, 1220), (1080, 1430), (1080, 1920), (0, 1920)], (60, 54, 80))
+    d.ellipse((495, 620, 585, 715), fill=INK)
+    brush(d, [(540, 710), (540, 880)], 90, INK, False)
+    brush(d, [(540, 870), (490, 1070)], 50, INK, False)
+    brush(d, [(540, 870), (600, 1070)], 50, INK, False)
+    brush(d, [(520, 750), (420, 660), (380, 540)], 34, INK, False)
+    brush(d, [(560, 750), (660, 660), (700, 540)], 34, INK, False)
+    return img
+
+
 def up(img, dy):
     """shift art above the caption box"""
     out = Image.new("RGB", (W, H), img.getpixel((5, H - 5)))
     out.paste(img, (0, -dy))
     return out
-
-
-# (start second, caption, keyword set, scene builder, zoom start, zoom end)
-VIDEOS = {
-    "A": [
-        (0.0, "Do you say this every day?", {"every", "day?"}, lambda: face("worried"), 1.14, 1.04),
-        (2.6, "\"I can't afford it.\"", {"can't", "afford"}, card, 1.02, 1.13),
-        (7.4, "Your mind hears that and stops looking.", {"stops", "looking."}, lambda: up(door(False), 300), 1.03, 1.12),
-        (12.4, "Try this instead:", {"instead:"}, question, 1.15, 1.02),
-        (14.8, "\"How could I make room for this?\"", {"How", "could"}, lambda: up(door(True), 300), 1.02, 1.14),
-        (20.4, "A closed sentence ends the search.", {"closed", "ends"}, lambda: up(door(False), 300), 1.12, 1.03),
-        (23.2, "A question starts it.", {"question", "starts"}, lambda: up(stairs(), 250), 1.02, 1.12),
-        (26.2, "Follow and share this with someone who needs it.", {"Follow", "share"}, lambda: face("calm"), 1.04, 1.12),
-        (29.6, "So next time, what will you say?", {"what", "you"}, lambda: face("worried"), 1.04, 1.14),
-    ],
-    "B": [
-        (0.0, "Their win just ruined your night?", {"ruined", "night?"}, lambda: face("worried", (120, 160, 210), True), 1.14, 1.04),
-        (3.0, "New car. New house. And you feel behind.", {"behind."}, lambda: up(neighbour(), 300), 1.02, 1.13),
-        (8.4, "But look again.", {"look", "again."}, lambda: up(magnifier(), 100), 1.0, 1.14),
-        (11.6, "It is not proof you lost.", {"not", "lost."}, lambda: up(door(False), 300), 1.04, 1.11),
-        (15.0, "It is proof it can be done.", {"can", "done."}, lambda: up(door(True), 300), 1.02, 1.14),
-        (19.4, "So say: If it's possible for them, I can learn how.", {"possible", "learn"}, lambda: up(stairs(), 250), 1.02, 1.13),
-        (25.4, "Follow for more, and share it with a friend.", {"Follow", "share"}, lambda: face("calm"), 1.04, 1.11),
-        (29.4, "Because their win...", {"win..."}, lambda: face("worried", (120, 160, 210), True), 1.04, 1.14),
-    ],
-}
-DUR = {"A": 32.4, "B": 32.0}
 
 
 def layout(words, f, maxw=900):
@@ -336,12 +520,15 @@ def frame_at(scenes, imgs, dur, t):
     return out
 
 
-def music(path, dur, key, cuts):
+def music(path, dur, key, cuts, bar=3.2):
     sr = 44100
     n = int(dur * sr)
     out = np.zeros(n)
-    prog = {"A": [[57, 60, 64, 71], [53, 57, 60, 64], [60, 64, 67, 71], [55, 59, 62, 69]],
-            "B": [[50, 57, 60, 65], [46, 53, 57, 62], [53, 57, 60, 67], [48, 55, 58, 64]]}[key]
+    base = [[[57, 60, 64, 71], [53, 57, 60, 64], [60, 64, 67, 71], [55, 59, 62, 69]],
+            [[50, 57, 60, 65], [46, 53, 57, 62], [53, 57, 60, 67], [48, 55, 58, 64]],
+            [[60, 64, 67, 74], [57, 60, 64, 67], [53, 57, 60, 67], [55, 59, 62, 67]],
+            [[52, 55, 59, 66], [48, 52, 55, 59], [55, 59, 62, 66], [50, 54, 57, 64]]]
+    prog = [[m + (key // 4) * 2 - (2 if key >= 8 else 0) for m in ch] for ch in base[key % 4]]
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 
     def add(start, sig):
@@ -350,17 +537,16 @@ def music(path, dur, key, cuts):
         if b > a:
             out[a:b] += sig[:b - a]
 
-    bar = 3.2
     for k in range(int(dur / bar) + 1):
         ch = prog[k % 4]
         t = np.arange(int(bar * sr * 1.15)) / sr
         env = np.minimum(1, t / .6) * np.minimum(1, (t[-1] - t) / .6)
         add(k * bar, sum(np.sin(2 * np.pi * hz(m) * t) for m in ch) * env * .045)
         add(k * bar, np.sin(2 * np.pi * hz(ch[0] - 12) * t) * env * .09)
-        for j, idx in enumerate([0, 2, 1, 3, 2, 1, 3, 2]):
+        for j, idx in enumerate([[0, 2, 1, 3, 2, 1, 3, 2], [0, 1, 2, 3, 2, 1, 2, 3], [3, 2, 0, 1, 3, 2, 1, 0]][key % 3]):
             p = np.arange(int(1.1 * sr)) / sr
             f = hz(ch[idx] + 12)
-            add(k * bar + j * .4, (np.sin(2 * np.pi * f * p) + .3 * np.sin(4 * np.pi * f * p)) * np.exp(-p * 4.5) * np.minimum(1, p / .008) * .13)
+            add(k * bar + j * bar / 8, (np.sin(2 * np.pi * f * p) + .3 * np.sin(4 * np.pi * f * p)) * np.exp(-p * 4.5) * np.minimum(1, p / .008) * .13)
     noise = np.random.default_rng(3).standard_normal(int(.35 * sr))
     noise = np.convolve(noise, np.ones(14) / 14, "same")
     whoosh = noise * np.sin(np.linspace(0, np.pi, len(noise))) ** 3 * .22
@@ -375,34 +561,65 @@ def music(path, dur, key, cuts):
         w.writeframes((out * 32767).astype(np.int16).tobytes())
 
 
-def main(arg):
-    key = arg[-1]
-    scenes, dur = VIDEOS[key], DUR[key]
-    imgs = [s[3]() for s in scenes]
+def render(day, vid, spec, sheet_only=False):
+    rng.seed(sum(map(ord, day + vid)))
+    scenes, dur = spec["scenes"], spec["dur"]
+    imgs = [wash(sc[3](), sc[6]) if len(sc) > 6 else sc[3]() for sc in scenes]
+    scenes = [sc[:6] for sc in scenes]
     here = os.path.dirname(os.path.abspath(__file__))
-    if arg.startswith("sheet"):
+    if sheet_only:
         sheet = Image.new("RGB", (270 * len(scenes), 480))
         for i, s in enumerate(scenes):
             end = scenes[i + 1][0] if i + 1 < len(scenes) else dur
             sheet.paste(frame_at(scenes, imgs, dur, end - .1).resize((270, 480)), (270 * i, 0))
-        p = os.path.join(tempfile.gettempdir(), f"sheet-{key}.png")
-        sheet.save(p)
-        print(p)
-        return
+        return sheet
     os.makedirs(os.path.join(here, "videos"), exist_ok=True)
-    wav = os.path.join(tempfile.gettempdir(), f"{key}.wav")
-    music(wav, dur, key, [s[0] for s in scenes])
-    out = os.path.join(here, "videos", f"2026-12-24-{key}.mp4")
+    wav = os.path.join(tempfile.gettempdir(), f"{day}-{vid}.wav")
+    music(wav, dur, spec["key"], [s[0] for s in scenes], spec.get("bar", 3.2))
+    out = os.path.join(here, "videos", f"{day}-{vid}.mp4")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                          "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "24",
-                          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out],
+                          "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "27",
+                          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out],
                          stdin=subprocess.PIPE)
     for i in range(int(dur * FPS)):
         p.stdin.write(frame_at(scenes, imgs, dur, i / FPS).tobytes())
     p.stdin.close()
     assert p.wait() == 0
-    print(out)
+    return out
+
+
+def load_day(day):
+    """scripts/day-YYYY-MM-DD.py defines VIDEOS using the drawing functions above"""
+    ns = dict(globals())
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", f"day-{day}.py")
+    with open(path) as f:
+        exec(compile(f.read(), path, "exec"), ns)
+    return ns["VIDEOS"]
+
+
+def _job(args):
+    day, vid = args
+    return render(day, vid, load_day(day)[vid])
+
+
+def main(argv):
+    day, mode = argv[0], argv[1] if len(argv) > 1 else "all"
+    videos = load_day(day)
+    if mode == "sheet":
+        rows = [render(day, v, videos[v], True) for v in videos]
+        sheet = Image.new("RGB", (max(r.width for r in rows), 480 * len(rows)))
+        for i, r in enumerate(rows):
+            sheet.paste(r, (0, 480 * i))
+        p = os.path.join(tempfile.gettempdir(), f"sheet-{day}.png")
+        sheet.save(p)
+        print(p)
+        return
+    from multiprocessing import Pool
+    ids = list(videos) if mode == "all" else argv[1:]
+    with Pool(min(4, os.cpu_count() or 1)) as pool:
+        for out in pool.map(_job, [(day, v) for v in ids]):
+            print(out)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1:])
