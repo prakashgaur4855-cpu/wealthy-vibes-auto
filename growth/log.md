@@ -36,3 +36,6 @@
 - Chat (~16:45 IST): person said 'upload it'; 2026-12-26-a tried once, throttled again. File sent to them. Next automatic try 22:45. If they upload it by hand, skip item 0.
 - Slot 8 (22:45 IST): 2026-12-26-a LIVE https://youtu.be/ce9-cbe2jyA . Slots 23:45 and 00:45 continue.
 - Slot 9 (23:45 IST): 2026-12-25-08 got 429 Too Many Requests. Slot 10 (00:45) tries once.
+- Slot 10 (00:45 IST, 27 Dec): 429 again on 2026-12-25-08. Stopped.
+- 26 Dec result: 1 of 11 queued went live (26-a, ce9-cbe2jyA). Still waiting (upload these first, in this order): 25-08, 25-09, 25-10, 26-01..07 (scripts/queue-2026-12-26.md items 1-10).
+- Views ~00:45 IST 27 Dec: 26-a 16 (1 like), 001 541, envy 134, 25-01 130, 25-02 44, 25-03 38, 25-04..07 1 each. Channel: 7 subscribers, 2535 views, 35 videos.
