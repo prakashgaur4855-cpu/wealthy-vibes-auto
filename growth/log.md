@@ -24,3 +24,9 @@
 - Upload results (25 Dec, IST): live = 01 VUT86GKgu-Y (14:15), 02 Yn6FlbX2LXI (15:00); 15:45-21:00 every attempt throttled by Zapier; at 22:45 live = 03 dsHm7F1TbwQ, 04 InmT9rrusbY, 05 11eKjzg5hYQ, 06 BuqoCTeMJxo, 07 VtaLusbgbSE; 08 throttled, stopped. 7 of 10 live.
 - Not uploaded: 2026-12-25-08, -09, -10 (files at commit 5f8eed0). Upload these FIRST on 26 Dec.
 - Views ~22:45 IST: 01 114 (2 likes), 02 38; 001 529, envy 134. 03-07 just uploaded.
+
+## 2026-12-26 (daily run, 10:35 IST)
+- Numbers: 6 subscribers, 2301 channel views, 34 videos (YouTube API). Views ~10:40 IST: 001 533 (13 likes), envy 132, 25-01 "say this before balance" 123 (2 likes), 25-02 41, 25-03 33, 25-04..07 0 views each. 25-04..07 are processed and public. Analytics API has no 25 Dec retention yet.
+- 25-04..07 went up within one minute (22:45 IST batch) and have 0 views after ~12h. Cause not proven. Today: one video per slot.
+- Made 7 "Say this" Shorts growth/videos/2026-12-26-01..07 (31-32s), checked at phone size. With 3 from 25 Dec that is 10 for today (queue: scripts/queue-2026-12-26.md).
+- Slots (IST): 14:15, 15:30, 16:45, 18:00, 19:15, 20:30, 21:45, 22:45, 23:45, 00:45 (27 Dec).

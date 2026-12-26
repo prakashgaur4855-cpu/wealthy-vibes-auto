@@ -25,3 +25,10 @@ For 25 Dec:
 
 ## Upload throttle (25 Dec)
 - Zapier "throttled without retry": 2 uploads ok at 14:15 and 15:00 IST, then all refused until 21:00; 5 ok in a row at 22:45 IST, 6th refused. 24 Dec: refused 21:30, ok 22:30. Cause unknown; looks like a rolling limit. Try a batch around 22:45 IST and stop at the first refusal.
+
+## 2026-12-26 lessons
+- "Say this" + warm colour + money in frame 1 still leads (001 533, 25-01 123 views; story/question openers 33-132). Small sample.
+- Never batch uploads: 4 sent within a minute got 0 views in 12h (cause unproven). One per slot.
+- Applied 26 Dec: all 7 new are "say this"; second zoom hit at 1.4s; gold progress bar; channel name on a pill; no hard edge under lifted art.
+- Compare on 27 Dec: avg % viewed of 26-xx vs 25-xx; views of spaced vs batched uploads.
+- 7 new + 3 backlog a day keeps the queue from growing while the upload limit holds.
