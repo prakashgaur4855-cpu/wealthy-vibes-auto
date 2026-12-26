@@ -35,3 +35,4 @@
 - Slot 2 (15:30 IST): 2026-12-26-a refused again. Two refusals in a row: no uploads at slots 16:45-21:45; try once at 22:45, stop for the day if it fails.
 - Chat (~16:45 IST): person said 'upload it'; 2026-12-26-a tried once, throttled again. File sent to them. Next automatic try 22:45. If they upload it by hand, skip item 0.
 - Slot 8 (22:45 IST): 2026-12-26-a LIVE https://youtu.be/ce9-cbe2jyA . Slots 23:45 and 00:45 continue.
+- Slot 9 (23:45 IST): 2026-12-25-08 got 429 Too Many Requests. Slot 10 (00:45) tries once.
