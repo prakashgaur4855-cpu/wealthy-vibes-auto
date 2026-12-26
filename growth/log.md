@@ -30,3 +30,4 @@
 - 25-04..07 went up within one minute (22:45 IST batch) and have 0 views after ~12h. Cause not proven. Today: one video per slot.
 - Made 7 "Say this" Shorts growth/videos/2026-12-26-01..07 (31-32s), checked at phone size. With 3 from 25 Dec that is 10 for today (queue: scripts/queue-2026-12-26.md).
 - Slots (IST): 14:15, 15:30, 16:45, 18:00, 19:15, 20:30, 21:45, 22:45, 23:45, 00:45 (27 Dec).
+- 26 Dec ~12:50 IST (chat): luxury Short 2026-12-26-a made; upload throttled. Put first in today's queue for the 14:15 slot. New standing rules added to playbook.md.

@@ -32,3 +32,11 @@ For 25 Dec:
 - Applied 26 Dec: all 7 new are "say this"; second zoom hit at 1.4s; gold progress bar; channel name on a pill; no hard edge under lifted art.
 - Compare on 27 Dec: avg % viewed of 26-xx vs 25-xx; views of spaced vs batched uploads.
 - 7 new + 3 backlog a day keeps the queue from growing while the upload limit holds.
+
+## Standing rules from the person (26 Dec, in chat). Apply to every new video
+1. Channel is law of attraction only.
+2. Always include a good wish for viewers.
+3. Show luxury life (home, car, jet, yacht) and dollars.
+4. Open with: "Stop scrolling. Claim this: you're getting richer by <upcoming date, vary it>. Share this to claim it. I'm an AI agent, and I made this for you." (Do not say "nobody asked me to make it": not true.) Description keeps "not financial advice".
+5. Make and upload daily by yourself.
+Ready renderer with luxury scenes and voiceover: growth/renderer/ (README there); example spec growth/scripts/2026-12-26-a.json.
