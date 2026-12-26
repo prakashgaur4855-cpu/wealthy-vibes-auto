@@ -32,3 +32,4 @@
 - Slots (IST): 14:15, 15:30, 16:45, 18:00, 19:15, 20:30, 21:45, 22:45, 23:45, 00:45 (27 Dec).
 - 26 Dec ~12:50 IST (chat): luxury Short 2026-12-26-a made; upload throttled. Put first in today's queue for the 14:15 slot. New standing rules added to playbook.md.
 - Slot 1 (14:15 IST): 2026-12-26-a refused by Zapier ("throttled without retry"). Not on channel. First slot refusal; 15:30 tries once.
+- Slot 2 (15:30 IST): 2026-12-26-a refused again. Two refusals in a row: no uploads at slots 16:45-21:45; try once at 22:45, stop for the day if it fails.
