@@ -466,7 +466,8 @@ def summit():
 
 def up(img, dy):
     """shift art above the caption box"""
-    out = Image.new("RGB", (W, H), img.getpixel((5, H - 5)))
+    out = Image.new("RGB", (W, H))
+    out.paste(img.crop((0, H - 2, W, H)).resize((W, dy + 2)), (0, H - dy - 2))  # carry the bottom edge down
     out.paste(img, (0, -dy))
     return out
 
@@ -500,7 +501,8 @@ def caption(img, text, keys, t, span, hook=False):
             x += f.getlength(w + " ")
             i += 1
         y += 112
-    d.text((540, 150), "WEALTHY VIBES", font=font(36), fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=INK)
+    d.rounded_rectangle((370, 112, 710, 188), 38, fill=INK)  # pill keeps the name readable over art
+    d.text((540, 150), "WEALTHY VIBES", font=font(36), fill=(255, 255, 255), anchor="mm")
 
 
 def frame_at(scenes, imgs, dur, t):
@@ -511,12 +513,17 @@ def frame_at(scenes, imgs, dur, t):
     z = z0 + (z1 - z0) * u
     if t - s < .2:
         z += .07 * (1 - (t - s) / .2)  # punch in on each cut
+    if i == 0 and t >= 1.4:
+        z += .09 * max(.35, 1 - (t - 1.4) / .5)  # second hit inside the hook
     cw, ch = W / z, H / z
     shake = 7 * math.sin(t * 60) if (t - s) < .25 else 0
     x = min(max(0, (W - cw) / 2 + shake), W - cw)
     y = min(max(0, (H - ch) * .45), H - ch)
     out = imgs[i].resize((W, H), Image.BILINEAR, box=(x, y, x + cw, y + ch))
     caption(out, text, keys, t - s, end - s, hook=i == 0)
+    d = ImageDraw.Draw(out)  # progress bar: shows the viewer how little is left
+    d.rectangle((0, 0, W, 16), fill=INK)
+    d.rectangle((0, 0, int(W * t / dur), 16), fill=GOLD)
     return out
 
 
