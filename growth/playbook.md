@@ -44,3 +44,6 @@ Ready renderer with luxury scenes and voiceover: growth/renderer/ (README there)
 ## 2026-12-26 upload result
 - Only 1 of 11 got through: throttled at 14:15, 15:30, ~16:45; ok 22:45; 429 at 23:45 and 00:45. 22:45 IST has worked three days running.
 - While 10 are waiting, do not build more than a few new ones; put the best one in the 22:45 slot.
+
+## 2026-12-28 (person, in chat)
+- Daily videos are now about earning money. Render them each run (growth/renderer/). No income promises.
