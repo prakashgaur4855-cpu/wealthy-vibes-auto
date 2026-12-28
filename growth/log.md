@@ -54,3 +54,4 @@
 - Made: scripts/2026-12-28.md (A before 2027, January 21st; B opportunities, May 9th). Not rendered: 10 finished videos already wait.
 - Improvement: line to say starts at ~8s and repeats, like 001 (25-01 viewers left at ~13s). Small sample, a test.
 - No upload: no finished sample approved yet. Asked again for approval of 26-a style.
+- Later in chat (person wrote "kro"): rendered videos/2026-12-28-a.mp4 and -b.mp4 (31.6s, 1080x1920, voiceover, no black or silent gaps, sheets checked). Sent for viewing; asked to confirm public upload. Not uploaded.

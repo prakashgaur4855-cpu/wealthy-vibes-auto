@@ -108,8 +108,17 @@ def fgY(c,t,d):
 def bgH(c): b.bg0(c)
 def fgH(c,t,d):
     b.fg0(c,t,d); rain(c,t,26,75,.28,.3,.8)
+def fgNY(c,t,d):
+    fgM(c,t,d)
+    for k,(x,y,col,at) in enumerate(((250,720,'ffd27a',-.35),(830,640,'ff6a9a',.25),(540,850,'8fe0ff',.8))):
+        u=((t-at)%1.9)/1.5
+        if u<1:
+            c.set_line_width(9*(1-u)+2); c.set_line_cap(cairo.LINE_CAP_ROUND)
+            for j in range(22):
+                a=j*math.tau/22+k; r=40+270*(1-(1-u)**3); dy=110*u*u
+                c.set_source_rgba(*hx(col,1-u*u)); c.move_to(x+r*.65*math.cos(a),y+r*.65*math.sin(a)+dy); c.line_to(x+r*math.cos(a),y+r*math.sin(a)+dy); c.stroke()
 import json
-SC={'city':(bgH,fgH),'magnet':(b.bg1,b.fg1),'stairs':(b.bg2,b.fg2),'door':(b.bg3,b.fg3),'tree':(b.bg4,b.fg4),'meditate':(b.bg5,b.fg5),
+SC={'newyear':(bgM,fgNY),'city':(bgH,fgH),'magnet':(b.bg1,b.fg1),'stairs':(b.bg2,b.fg2),'door':(b.bg3,b.fg3),'tree':(b.bg4,b.fg4),'meditate':(b.bg5,b.fg5),
     'mansion':(bgM,fgM),'car':(bgC,fgC),'jet':(bgJ,fgJ),'yacht':(bgY,fgY),'cta':(b.bg6,b.fg6)}
 # usage: python v5.py still|full script.json out.mp4
 CFG=json.load(open(sys.argv[2])); OUT=sys.argv[3]
