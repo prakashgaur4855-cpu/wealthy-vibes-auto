@@ -47,3 +47,10 @@
 - Made: scripts/2026-12-27.md (A door key, March 10th; B receiving, April 5th). Not rendered: 10 finished videos already wait.
 - Improvement: shorter opening, then a real moment plus a line to say aloud (26-a had none; the say-it videos lead).
 - No upload: approved.md holds a general instruction, not approval of a finished sample. Asked for approval of 26-a style. No one-time upload task is enabled.
+
+## 2026-12-28 (daily run, 10:35 IST)
+- Numbers (YouTube API ~10:40 IST): 7 subscribers, 2643 channel views (+108), 35 videos. 001 541 (13 likes), envy 135, 25-01 134, 26-a 97 (3 likes), 25-02 44, 25-03 38, 25-04..07 1 each.
+- Analytics 24-28 Dec (avg % viewed, lags): 001 120% (38s, 2 shares, 5 subs gained), envy 62%, 25-01 41% (13s, 2 subs), 25-03 37%. No 26-a data yet. 25-02 shows 6050% (looks like an outlier; ignored).
+- Made: scripts/2026-12-28.md (A before 2027, January 21st; B opportunities, May 9th). Not rendered: 10 finished videos already wait.
+- Improvement: line to say starts at ~8s and repeats, like 001 (25-01 viewers left at ~13s). Small sample, a test.
+- No upload: no finished sample approved yet. Asked again for approval of 26-a style.
