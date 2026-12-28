@@ -57,3 +57,4 @@
 - Later in chat (person wrote "kro"): rendered videos/2026-12-28-a.mp4 and -b.mp4 (31.6s, 1080x1920, voiceover, no black or silent gaps, sheets checked). Sent for viewing; asked to confirm public upload. Not uploaded.
 - STANDING (28 Dec chat, "pese kamane ke bare me banao ab video. aaj se daily"): every daily run makes AND renders videos about earning money (real, honest ideas; keep the required opening; never promise income; description says not financial advice). Each day new ideas, no repeats. Uploading still needs a clear approval.
 - Made videos/2026-12-28-c.mp4 (31.6s): 3 ways to start earning (skill, sell unused things, local help); date July 4th. Not uploaded.
+- 28 Dec ~22:50 IST: person approved c ("upload it"). Zapier returned 429 twice (90s apart). Not on channel. One retry set for 23:40 IST in the same session; daily runs: check the channel before retrying. Upload c first if still missing.
