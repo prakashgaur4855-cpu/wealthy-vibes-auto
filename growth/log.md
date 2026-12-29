@@ -70,3 +70,4 @@
 - STANDING (29 Dec, chat): from 30 Dec, stories in Hindi. Hindi sample needs approval before any Hindi upload. Do not upload English 29-b on 30 Dec or later unless asked. Daily task prompt updated.
 - 29 Dec chat: person wants the videos on Facebook too, and asked about renaming an existing page. Waiting: which page to post to. Nothing posted or changed on Facebook. Do not use the other task's page for these without a clear answer.
 - 19:30 IST 29 Dec: 29-a LIVE https://youtu.be/xvUs7FqJmuU (28-c already up). Today's 2 done; the 23:30 run uploads nothing.
+- 23:30 IST 29 Dec: channel checked; both of today's videos public (28-c 48 views, 29-a 12 views). Nothing re-uploaded.
