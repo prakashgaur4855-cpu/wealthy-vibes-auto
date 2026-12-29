@@ -68,3 +68,4 @@
 - ~10:45 IST (person replied asking why uploads are not on time): 28-c uploaded, LIVE https://youtu.be/vSCvU-kLAtQ . So 29-a goes at 19:30 IST (23:30 is its fallback); 29-b next day.
 - STANDING (29 Dec, chat: "time to time dal diya karo"): upload on time every day. Every daily run: schedule the 19:30 and 23:30 IST uploads (send_later), 2 videos a day, approved style only. Check the channel first; if Zapier refuses, one later try, then tell the person.
 - STANDING (29 Dec, chat): from 30 Dec, stories in Hindi. Hindi sample needs approval before any Hindi upload. Do not upload English 29-b on 30 Dec or later unless asked. Daily task prompt updated.
+- 29 Dec chat: person wants the videos on Facebook too, and asked about renaming an existing page. Waiting: which page to post to. Nothing posted or changed on Facebook. Do not use the other task's page for these without a clear answer.
