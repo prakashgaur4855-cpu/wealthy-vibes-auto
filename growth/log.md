@@ -65,3 +65,4 @@
 - Made videos/2026-12-29-a.mp4 (first paid offer, March 27th) and -b.mp4 (ask for a raise, June 12th), 31.6s, frames checked. Scripts: scripts/2026-12-29.md.
 - Improvement: topic label on screen from frame 1 (v5.py "topic"). Effect not yet measured.
 - approved.md now records approval of 28-c and this style. 28-c not on channel. Plan: 28-c at 19:30 IST, 29-a at 23:30 IST (one-time reminders in this session); 29-b next day. 28-a/b are not money-earning topics, so not treated as approved.
+- ~10:45 IST (person replied asking why uploads are not on time): 28-c uploaded, LIVE https://youtu.be/vSCvU-kLAtQ . So 29-a goes at 19:30 IST (23:30 is its fallback); 29-b next day.
