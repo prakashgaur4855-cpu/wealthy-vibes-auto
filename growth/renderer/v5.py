@@ -120,6 +120,19 @@ def fgNY(c,t,d):
 import json
 SC={'newyear':(bgM,fgNY),'city':(bgH,fgH),'magnet':(b.bg1,b.fg1),'stairs':(b.bg2,b.fg2),'door':(b.bg3,b.fg3),'tree':(b.bg4,b.fg4),'meditate':(b.bg5,b.fg5),
     'mansion':(bgM,fgM),'car':(bgC,fgC),'jet':(bgJ,fgJ),'yacht':(bgY,fgY),'cta':(b.bg6,b.fg6)}
+# optional "topic": a label on screen from frame 1 during the opening two scenes
+def with_topic(render):
+    def r(plan,CH,i,t):
+        res=render(plan,CH,i,t)
+        if i<2 and CFG.get('topic'):
+            a=np.dstack([res[:,:,::-1],np.full(res.shape[:2],255,np.uint8)]).copy(); s=b.wrap(a); c=cairo.Context(s)
+            c.select_font_face(b.FONT,0,1); c.set_font_size(62); e=c.text_extents(CFG['topic'])
+            rr(c,540-e[4]/2-36,612,e[4]+72,104,52); fill(c,'ffd27a')
+            c.move_to(540-e[4]/2,688); c.set_source_rgba(*hx('1a0e1c')); c.show_text(CFG['topic']); s.flush()
+            res=cv2.cvtColor(a,cv2.COLOR_BGRA2RGB)
+        return res
+    return r
+b.render=with_topic(b.render)
 # usage: python v5.py still|full script.json out.mp4
 CFG=json.load(open(sys.argv[2])); OUT=sys.argv[3]
 assert len(CFG['lines'])==7 and len(CFG['scenes'])==7 and CFG['scenes'][-1]=='cta'

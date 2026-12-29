@@ -59,3 +59,9 @@
 - Made videos/2026-12-28-c.mp4 (31.6s): 3 ways to start earning (skill, sell unused things, local help); date July 4th. Not uploaded.
 - 28 Dec ~22:50 IST: person approved c ("upload it"). Zapier returned 429 twice (90s apart). Not on channel. One retry set for 23:40 IST in the same session; daily runs: check the channel before retrying. Upload c first if still missing.
 - 28 Dec 23:40 IST retry: channel checked (c not there); Zapier 429 again. Stopped. Still waiting: 2026-12-28-c (approved, upload first). Told the person they can upload by hand.
+
+## 2026-12-29 (daily run, 10:35 IST)
+- Numbers (YouTube API ~10:40 IST): 7 subscribers, 2651 channel views, 35 videos. 001 541 (13 likes), envy 135, 25-01 134, 26-a 98 (3 likes), 25-02 45, 25-03 38, 25-04..07 1 each.
+- Made videos/2026-12-29-a.mp4 (first paid offer, March 27th) and -b.mp4 (ask for a raise, June 12th), 31.6s, frames checked. Scripts: scripts/2026-12-29.md.
+- Improvement: topic label on screen from frame 1 (v5.py "topic"). Effect not yet measured.
+- approved.md now records approval of 28-c and this style. 28-c not on channel. Plan: 28-c at 19:30 IST, 29-a at 23:30 IST (one-time reminders in this session); 29-b next day. 28-a/b are not money-earning topics, so not treated as approved.
