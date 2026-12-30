@@ -71,3 +71,10 @@
 - 29 Dec chat: person wants the videos on Facebook too, and asked about renaming an existing page. Waiting: which page to post to. Nothing posted or changed on Facebook. Do not use the other task's page for these without a clear answer.
 - 19:30 IST 29 Dec: 29-a LIVE https://youtu.be/xvUs7FqJmuU (28-c already up). Today's 2 done; the 23:30 run uploads nothing.
 - 23:30 IST 29 Dec: channel checked; both of today's videos public (28-c 48 views, 29-a 12 views). Nothing re-uploaded.
+
+## 2026-12-30 (daily run, 10:35 IST)
+- Numbers (YouTube API ~10:40 IST): 7 subscribers, 2729 channel views (+78), 37 videos. 001 541, envy 135, 25-01 134, 26-a 98, 28-c 66, 25-02 45, old Hindi w6GljsVVD7M 23, 29-a 14.
+- First Hindi story sample made: videos/2026-12-30-a.mp4 (40.6s, 1080x1920, Hindi voiceover, Devanagari captions checked, no black or silent gaps). Audio not listened to by a person yet. Script B written (scripts/2026-12-30.md).
+- Improvement: one story with a character and a turn, not a list of tips.
+- No upload and no upload reminders: no Hindi sample approved. English 29-b not uploaded (as asked).
+- Sample sent in this session; waiting for the person's reply.
