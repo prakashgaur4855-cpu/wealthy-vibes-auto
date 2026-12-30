@@ -78,3 +78,4 @@
 - Improvement: one story with a character and a turn, not a list of tips.
 - No upload and no upload reminders: no Hindi sample approved. English 29-b not uploaded (as asked).
 - Sample sent in this session; waiting for the person's reply.
+- Chat (30 Dec): person rejected the Hindi sample: story not interesting, visuals dull. Not approved, not uploaded. Offered: a suspense story, with AI images they make free on their phone and send here; waiting for reply. Do not reuse the style of 2026-12-30-a.
