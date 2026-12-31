@@ -86,3 +86,4 @@
 - Improvement: suspense hook, answer held until the end (they found the last sample dull). Effect unknown.
 - No upload, no reminders: no Hindi sample approved.
 - December keep/drop (1-31 Dec analytics, small sample): 001 "say it" 541 views, 120% viewed, 5 subs; envy story 62%; list/tip videos 37-57%. Keep: direct first line, loop ending, one upload per slot. Drop: batch uploads, tip lists, flat silhouette look.
+- ~11:35 IST (chat): 29-b uploaded once, LIVE https://youtu.be/AFDqVuycYjA (first response was empty; channel check showed it live, no retry). Asked whether to upload the rejected Hindi 30-a too; waiting.
