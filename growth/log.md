@@ -79,3 +79,10 @@
 - No upload and no upload reminders: no Hindi sample approved. English 29-b not uploaded (as asked).
 - Sample sent in this session; waiting for the person's reply.
 - Chat (30 Dec): person rejected the Hindi sample: story not interesting, visuals dull. Not approved, not uploaded. Offered: a suspense story, with AI images they make free on their phone and send here; waiting for reply. Do not reuse the style of 2026-12-30-a.
+
+## 2026-12-31 (daily run, 10:35 IST)
+- Numbers (YouTube API ~10:40 IST): 7 subscribers, 2734 channel views (+5), 37 videos. 001 541, envy 135, 25-01 134, 26-a 98, 28-c 68, 25-02 45, Hindi w6GljsVVD7M 23, 29-a 15.
+- Made: scripts/2026-12-31.md (A 11:11 envelope; B dadi's trunk) with free phone-AI image prompts for A. Not rendered: waiting for the person's AI images or their choice.
+- Improvement: suspense hook, answer held until the end (they found the last sample dull). Effect unknown.
+- No upload, no reminders: no Hindi sample approved.
+- December keep/drop (1-31 Dec analytics, small sample): 001 "say it" 541 views, 120% viewed, 5 subs; envy story 62%; list/tip videos 37-57%. Keep: direct first line, loop ending, one upload per slot. Drop: batch uploads, tip lists, flat silhouette look.
