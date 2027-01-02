@@ -93,3 +93,10 @@
 - Made: scripts/2027-01-01.md (A letter to herself; B father's stopped watch). Not rendered: code-drawn Hindi style was rejected.
 - Improvement: loop ending (on December keep list). Effect unknown.
 - No upload, no reminders: no Hindi sample approved. Asked for 5 phone-AI images (prompts for A) to build the next sample. Question about uploading rejected 30-a is unanswered; treated as no.
+
+## 2027-01-02 (daily run, 10:35 IST)
+- Numbers (YouTube API ~10:40 IST): 7 subscribers, 2742 channel views (+8), 38 videos. 001 546, envy 135, 25-01 134, 26-a 98, 28-c 68, 25-02 45, w6GljsVVD7M 23, 29-a 16, 29-b 0.
+- Made: scripts/2027-01-02.md (A 9 o'clock candle; B receipt in mother's sari).
+- Improvement tried: Canva generate-image (account's own AI allowance, no purchase). 1 image made (MAHfdTApytQ), looks far better than code art. Next 4 calls and 1 retry failed with a tool error ("required property 'jobId'"); cause unknown. Do not hammer; try again another day.
+- Cannot render yet: the shell gets 403 for *.canva.com, so full-size images can't be downloaded (only a tiny preview). Needs either the person sending images in chat or adding *.canva.com under Settings > Capabilities. Do not use Canva create-video without their approval (uses AI limit).
+- No upload, no reminders: no Hindi sample approved.
